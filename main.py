@@ -1,105 +1,110 @@
 import random
 import string
+import sys
 import time
 import re
-
+from img import decode_image, make_image
+GREEN = ""
+RED = ""
+YELLOW = ""
+BLUE = ""
 FALLBACK_MAPPINGS = {
-    "_char": 3, 
-    "_supports98": True, 
-    "a": "100", 
-    "b": "101", 
-    "c": "102", 
-    "d": "103", 
-    "e": "104", 
-    "f": "105", 
-    "g": "106", 
-    "h": "107", 
-    "i": "108", 
-    "j": "109", 
-    "k": "110", 
-    "l": "111", 
-    "m": "112", 
-    "n": "113", 
-    "o": "114", 
-    "p": "115", 
-    "q": "116", 
-    "r": "117", 
-    "s": "118", 
-    "t": "119", 
-    "u": "120", 
-    "v": "121", 
-    "w": "122", 
-    "x": "123", 
-    "y": "124", 
-    "z": "125", 
-    "A": "126", 
-    "B": "127", 
-    "C": "128", 
-    "D": "129", 
-    "E": "130", 
-    "F": "131", 
-    "G": "132", 
-    "H": "133", 
-    "I": "134", 
-    "J": "135", 
-    "K": "136", 
-    "L": "137", 
-    "M": "138", 
-    "N": "139", 
-    "O": "140", 
-    "P": "141", 
-    "Q": "142", 
-    "R": "143", 
-    "S": "144", 
-    "T": "145", 
-    "U": "146", 
-    "V": "147", 
-    "W": "148", 
-    "X": "149", 
-    "Y": "150", 
-    "Z": "151", 
-    "0": "152", 
-    "1": "153", 
-    "2": "154", 
-    "3": "155", 
-    "4": "156", 
-    "5": "157", 
-    "6": "158", 
-    "7": "159", 
-    "8": "160", 
-    "9": "161", 
-    " ": "162", 
-    "!": "163", 
-    "\"": "164", 
-    "#": "165", 
-    "$": "166", 
-    "%": "167", 
-    "&": "168", 
-    "'": "169", 
-    "(": "170", 
-    ")": "171", 
-    "*": "172", 
-    "+": "173", 
-    ",": "174", 
-    "-": "175", 
-    ".": "176", 
-    "/": "177", 
-    ":": "178", 
-    ";": "179", 
-    "<": "180", 
-    "=": "181", 
-    ">": "182", 
-    "?": "183", 
-    "@": "184", 
-    "[": "185", 
-    "\\": "186", 
-    "]": "187", 
-    "^": "188", 
-    "_": "189", 
-    "`": "190", 
-    "{": "191", 
-    "|": "192", 
-    "}": "193", 
+    "_char": 3,
+    "_supports98": True,
+    "a": "100",
+    "b": "101",
+    "c": "102",
+    "d": "103",
+    "e": "104",
+    "f": "105",
+    "g": "106",
+    "h": "107",
+    "i": "108",
+    "j": "109",
+    "k": "110",
+    "l": "111",
+    "m": "112",
+    "n": "113",
+    "o": "114",
+    "p": "115",
+    "q": "116",
+    "r": "117",
+    "s": "118",
+    "t": "119",
+    "u": "120",
+    "v": "121",
+    "w": "122",
+    "x": "123",
+    "y": "124",
+    "z": "125",
+    "A": "126",
+    "B": "127",
+    "C": "128",
+    "D": "129",
+    "E": "130",
+    "F": "131",
+    "G": "132",
+    "H": "133",
+    "I": "134",
+    "J": "135",
+    "K": "136",
+    "L": "137",
+    "M": "138",
+    "N": "139",
+    "O": "140",
+    "P": "141",
+    "Q": "142",
+    "R": "143",
+    "S": "144",
+    "T": "145",
+    "U": "146",
+    "V": "147",
+    "W": "148",
+    "X": "149",
+    "Y": "150",
+    "Z": "151",
+    "0": "152",
+    "1": "153",
+    "2": "154",
+    "3": "155",
+    "4": "156",
+    "5": "157",
+    "6": "158",
+    "7": "159",
+    "8": "160",
+    "9": "161",
+    " ": "162",
+    "!": "163",
+    "\"": "164",
+    "#": "165",
+    "$": "166",
+    "%": "167",
+    "&": "168",
+    "'": "169",
+    "(": "170",
+    ")": "171",
+    "*": "172",
+    "+": "173",
+    ",": "174",
+    "-": "175",
+    ".": "176",
+    "/": "177",
+    ":": "178",
+    ";": "179",
+    "<": "180",
+    "=": "181",
+    ">": "182",
+    "?": "183",
+    "@": "184",
+    "[": "185",
+    "\\": "186",
+    "]": "187",
+    "^": "188",
+    "_": "189",
+    "`": "190",
+    "{": "191",
+    "|": "192",
+    "}": "193",
     "~": "194"
 }
 
@@ -123,7 +128,7 @@ def animation(mappings):
             log(f"Mapped {RED}{key} {GREEN}to {RED}{mappings[key]}{GREEN}!")
 
 def askForMode():
-    return ask("Decode or Encode? (d/e)")
+    return ask("Decode or Encode or Decode Image? (d/e/di)")
 
 def encode(string, mappings):
     enc = ""
@@ -188,8 +193,11 @@ def get_key_by_value(dictionary, value):
             return key
     return None  # Return None if the value is not found
 
-def getPw(input_string):
-    return ''.join(str(mappings[char]) for char in input_string)
+def getPw(input_string, mappings):
+    prepw = int(''.join(str(mappings[char]) for char in input_string))
+    for char in input_string:
+        prepw = prepw * int(mappings[char])
+    return int_to_str(prepw)
 
 def saltIt(input, password):
     if not input.endswith("99"):
@@ -212,6 +220,10 @@ def int_to_str(n):
     result = "".join(digits[::-1])
     return "-" + result if negative else result
 
+def select_image_file():
+    path = ask("Enter path to image file to decode").strip()
+    return path if path else None
+
 def main(mappings):
     animation(mappings)
     checkForValidMapping(mappings)
@@ -219,20 +231,58 @@ def main(mappings):
         mode = askForMode()
         if mode == "e":
             string = ask("String to encode")
-            use98 = True if ask("Use QWERTZ 98 (password) [y/n]") == "y" else False
+            use98 = False if not bool(mappings["_supports98"]) else True if ask("Use QWERTZ 98 (password) [y/n]") == "y" else False
             if use98:
                 password = ask("Password to use", 98)
             done = encode(string, mappings)
             if use98:
                 done = saltIt(done, getPw(password))
+                log(f"Salting using password {RED}{getPw(password)}", 98)
             log(f"Done! [{RED}{done}{GREEN}]")
+
+            create_img = ask("Create image from encoded string? [y/n]").lower()
+            if create_img == 'y':
+                img_path = ask("Enter output image path (e.g., output.png)")
+                if img_path:
+                    try:
+                        make_image(done, img_path)
+                        log(f"Image created at: {RED}{img_path}{GREEN}")
+                    except Exception as e:
+                        log(f"{RED}Failed to create image: {e}")
+                else:
+                    log(f"{RED}No path given, skipping image creation.")
+
         elif mode == "d":
             string = ask("String to decode")
             if string.endswith("-98"):
-                password = ask("String uses QWERTZ 98. Password to use", 98)
-                string = unSalt(string[:-3], getPw(password))
+                if not bool(mappings["_supports98"]):
+                    log(f"{RED}Error: String uses 98 but mapping doesnt support it")
+                else:
+                    password = ask("String uses QWERTZ 98. Password to use", 98)
+                    string = unSalt(string[:-3], getPw(password))
+                    log(f"UnSalting using password {RED}{getPw(password)}", 98)
             done = decode(string, mappings)
             log(f"Done! [{RED}{done}{GREEN}]")
+        elif mode == "di":
+            # decode image mode
+            img_path = select_image_file()
+            if not img_path:
+                log(f"{RED}No file selected.")
+                continue
+            log(f"Decoding image: {RED}{img_path}")
+            decoded_str = decode_image(img_path)
+            log(f"Decoded QWERTZ-99 from image: {RED}{decoded_str}")
+            if decoded_str.endswith("-98"):
+                if not bool(mappings["_supports98"]):
+                    log(f"{RED}Error: String uses 98 but mapping doesnt support it")
+                else:
+                    password = ask("String uses QWERTZ 98. Password to use", 98)
+                    decoded_str = unSalt(decoded_str[:-3], getPw(password))
+                    log(f"UnSalting using password {RED}{getPw(password)}", 98)
+            done = decode(decoded_str, mappings)
+            log(f"Done! [{RED}{done}{GREEN}]")
+        else:
+            log(f"Unknown mode: {RED}{mode}")
 
 def ask(message, type = 99):
     if type == 99:
@@ -329,4 +379,5 @@ if __name__ == "__main__":
         log("Error loading colors!")
     mppng = ask("Mapping file to load? [*.qmap]")
     mappings = loadMappings(mppng)
+    sys.set_int_max_str_digits(999999999)
     main(mappings)
