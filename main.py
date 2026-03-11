@@ -236,8 +236,8 @@ def main(mappings):
                 password = ask("Password to use", 98)
             done = encode(string, mappings)
             if use98:
-                done = saltIt(done, getPw(password))
-                log(f"Salting using password {RED}{getPw(password)}", 98)
+                done = saltIt(done, getPw(password, mappings))
+                log(f"Salting using password {RED}{getPw(password, mappings)}", 98)
             log(f"Done! [{RED}{done}{GREEN}]")
 
             create_img = ask("Create image from encoded string? [y/n]").lower()
@@ -259,8 +259,8 @@ def main(mappings):
                     log(f"{RED}Error: String uses 98 but mapping doesnt support it")
                 else:
                     password = ask("String uses QWERTZ 98. Password to use", 98)
-                    string = unSalt(string[:-3], getPw(password))
-                    log(f"UnSalting using password {RED}{getPw(password)}", 98)
+                    string = unSalt(string[:-3], getPw(password, mappings))
+                    log(f"UnSalting using password {RED}{getPw(password, mappings)}", 98)
             done = decode(string, mappings)
             log(f"Done! [{RED}{done}{GREEN}]")
         elif mode == "di":
@@ -277,8 +277,8 @@ def main(mappings):
                     log(f"{RED}Error: String uses 98 but mapping doesnt support it")
                 else:
                     password = ask("String uses QWERTZ 98. Password to use", 98)
-                    decoded_str = unSalt(decoded_str[:-3], getPw(password))
-                    log(f"UnSalting using password {RED}{getPw(password)}", 98)
+                    decoded_str = unSalt(decoded_str[:-3], getPw(password, mappings))
+                    log(f"UnSalting using password {RED}{getPw(password, mappings)}", 98)
             done = decode(decoded_str, mappings)
             log(f"Done! [{RED}{done}{GREEN}]")
         else:
