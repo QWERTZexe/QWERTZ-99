@@ -1,0 +1,110 @@
+package app.qwertz.qwertz99;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+final class FallbackMappings {
+
+    private FallbackMappings() {
+    }
+
+    static Mappings create() {
+        Map<Character, String> mappings = new LinkedHashMap<>();
+        mappings.put('a', "100");
+        mappings.put('b', "101");
+        mappings.put('c', "102");
+        mappings.put('d', "103");
+        mappings.put('e', "104");
+        mappings.put('f', "105");
+        mappings.put('g', "106");
+        mappings.put('h', "107");
+        mappings.put('i', "108");
+        mappings.put('j', "109");
+        mappings.put('k', "110");
+        mappings.put('l', "111");
+        mappings.put('m', "112");
+        mappings.put('n', "113");
+        mappings.put('o', "114");
+        mappings.put('p', "115");
+        mappings.put('q', "116");
+        mappings.put('r', "117");
+        mappings.put('s', "118");
+        mappings.put('t', "119");
+        mappings.put('u', "120");
+        mappings.put('v', "121");
+        mappings.put('w', "122");
+        mappings.put('x', "123");
+        mappings.put('y', "124");
+        mappings.put('z', "125");
+        mappings.put('A', "126");
+        mappings.put('B', "127");
+        mappings.put('C', "128");
+        mappings.put('D', "129");
+        mappings.put('E', "130");
+        mappings.put('F', "131");
+        mappings.put('G', "132");
+        mappings.put('H', "133");
+        mappings.put('I', "134");
+        mappings.put('J', "135");
+        mappings.put('K', "136");
+        mappings.put('L', "137");
+        mappings.put('M', "138");
+        mappings.put('N', "139");
+        mappings.put('O', "140");
+        mappings.put('P', "141");
+        mappings.put('Q', "142");
+        mappings.put('R', "143");
+        mappings.put('S', "144");
+        mappings.put('T', "145");
+        mappings.put('U', "146");
+        mappings.put('V', "147");
+        mappings.put('W', "148");
+        mappings.put('X', "149");
+        mappings.put('Y', "150");
+        mappings.put('Z', "151");
+        mappings.put('0', "152");
+        mappings.put('1', "153");
+        mappings.put('2', "154");
+        mappings.put('3', "155");
+        mappings.put('4', "156");
+        mappings.put('5', "157");
+        mappings.put('6', "158");
+        mappings.put('7', "159");
+        mappings.put('8', "160");
+        mappings.put('9', "161");
+        mappings.put(' ', "162");
+        mappings.put('!', "163");
+        mappings.put('"', "164");
+        mappings.put('#', "165");
+        mappings.put('$', "166");
+        mappings.put('%', "167");
+        mappings.put('&', "168");
+        mappings.put('\'', "169");
+        mappings.put('(', "170");
+        mappings.put(')', "171");
+        mappings.put('*', "172");
+        mappings.put('+', "173");
+        mappings.put(',', "174");
+        mappings.put('-', "175");
+        mappings.put('.', "176");
+        mappings.put('/', "177");
+        mappings.put(':', "178");
+        mappings.put(';', "179");
+        mappings.put('<', "180");
+        mappings.put('=', "181");
+        mappings.put('>', "182");
+        mappings.put('?', "183");
+        mappings.put('@', "184");
+        mappings.put('[', "185");
+        mappings.put('\\', "186");
+        mappings.put(']', "187");
+        mappings.put('^', "188");
+        mappings.put('_', "189");
+        mappings.put('`', "190");
+        mappings.put('{', "191");
+        mappings.put('|', "192");
+        mappings.put('}', "193");
+        mappings.put('~', "194");
+        return new Mappings(3, true, mappings);
+    }
+}
